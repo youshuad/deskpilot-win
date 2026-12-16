@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DeskPilot 是支持 DeepSeek、Kimi 和自定义模型的开源 Windows 桌面助手。">
+  <meta name="theme-color" content="#edf1e8">
+  <title>DeskPilot · Windows 桌面助手</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">↗</span>DeskPilot</a>
+    <nav aria-label="主导航">
+      <a href="#start">快速上手</a>
+      <a href="#models">模型</a>
+      <a data-repo href="https://github.com/youshuad/deskpilot-win">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="headline">
+      <div class="intro">
+        <div class="platform"><span></span> Windows 桌面助手</div>
+        <h1 id="headline">说出下一步，<br>让电脑帮你做<span>。</span></h1>
+        <p>让 DeepSeek、Kimi 或本地模型看懂当前窗口。用语音或文字提问，在执行前确认每一次点击、滚动和输入。</p>
+        <div class="actions">
+          <a class="button primary" data-release href="https://github.com/youshuad/deskpilot-win/releases/latest">下载 Windows 版 ↓</a>
+          <a class="button secondary" data-fork href="https://github.com/youshuad/deskpilot-win/fork">在 GitHub Fork ↗</a>
+        </div>
+        <p class="details">Windows 11 x64 <span>·</span> 便携版 <span>·</span> MIT 开源</p>
+      </div>
+
+      <section class="demo" aria-label="交互上手演示">
+        <div class="demo-head"><span class="brand-icon" aria-hidden="true">↗</span> DeskPilot <span class="demo-tag">流程演示</span></div>
+        <div class="demo-content">
+          <div class="window">
+            <div class="window-title"><span aria-hidden="true">◫</span> 记事本 <span aria-hidden="true">—　□</span></div>
+            <div class="window-menu">文件　 编辑　 查看</div>
+            <div class="paper">
+              <div class="target-ring" hidden aria-hidden="true"></div>
+              <div class="demo-text" aria-live="polite">周末计划<br>写下一个想法。</div>
+            </div>
+          </div>
+          <div class="demo-message">
+            <div class="bubble" id="demo-prompt">帮我在记事本里写一句「你好，DeskPilot」。</div>
+            <p id="demo-status" role="status">试试从请求建议开始。</p>
+            <button id="demo-step" type="button">请求建议 <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="models" id="models" aria-labelledby="model-heading">
+      <h2 id="model-heading">选择你常用的模型</h2>
+      <div class="model-list">
+        <span>DeepSeek</span><span>Kimi</span><span>OpenAI</span><span>Ollama</span><span>自定义接口</span>
+      </div>
+      <p>支持 OpenAI Chat Completions 兼容端点。截图功能需要支持图像输入的模型。</p>
+    </section>
+
+    <section class="start" id="start" aria-labelledby="start-heading">
+      <h2 id="start-heading">三步开始使用</h2>
+      <ol>
+        <li><h3>下载并解压</h3><p>从 Releases 下载便携 ZIP，双击其中的 DeskPilot EXE。</p></li>
+        <li><h3>连接模型</h3><p>选一个服务并填写 API Key。也可以在本机运行 Ollama。</p></li>
+        <li><h3>拍摄窗口并发出指令</h3><p>先看截图预览。可在指令框按 Win + H 听写，检查建议后确认执行。</p></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <span>DeskPilot for Windows</span>
+    <a data-repo href="https://github.com/youshuad/deskpilot-win">源代码与使用说明 ↗</a>
+  </footer>
+</body>
+</html>
