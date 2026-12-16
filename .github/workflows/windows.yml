@@ -46,4 +46,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
-        run: gh release create "$TAG" DeskPilot-Windows-x64.zip --verify-tag --generate-notes
+        run: |
+          if gh release view "$TAG" --json assets --jq '.assets[].name' | grep -Fxq DeskPilot-Windows-x64.zip; then
+            echo "The Windows package is already on this release."
+          elif gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" DeskPilot-Windows-x64.zip
+          else
+            gh release create "$TAG" DeskPilot-Windows-x64.zip --verify-tag --generate-notes
+          fi
