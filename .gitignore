@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+.build-wheels/
+build/
+dist/
+*.spec
+.env
