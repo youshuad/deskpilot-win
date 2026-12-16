@@ -45,6 +45,28 @@ class ModelTests(unittest.TestCase):
         payload = json.loads(request.data)
         self.assertEqual(payload["messages"][1]["content"][1]["image_url"]["url"], "data:image/jpeg;base64,anBn")
 
+    @patch("deskpilot.models.build_opener")
+    def test_guidance_cannot_return_an_executable_action(self, opener):
+        content = '{"message":"编辑区在中间","action":{"type":"click","x":300,"y":300}}'
+        response = {"choices": [{"message": {"content": content}}]}
+        opener.return_value.open.return_value = io.BytesIO(json.dumps(response).encode())
+        history = ({"role": "user", "content": "这是哪个窗口？"},)
+        result = plan("https://api.deepseek.com", "deepseek-flash", "test", "在哪里？",
+                      b"jpg", history=history, allow_actions=False)
+        self.assertEqual(result, ("编辑区在中间", None))
+        request = opener.return_value.open.call_args.args[0]
+        payload = json.loads(request.data)
+        self.assertIn("Only propose point or null", payload["messages"][0]["content"])
+        self.assertEqual(payload["messages"][1], history[0])
+
+    @patch("deskpilot.models.build_opener")
+    def test_plain_text_reply_is_readable_and_cannot_act(self, opener):
+        content = "看起来是记事本。"
+        response = {"choices": [{"message": {"content": content}}]}
+        opener.return_value.open.return_value = io.BytesIO(json.dumps(response).encode())
+        self.assertEqual(plan("https://api.deepseek.com", "deepseek-flash", "test", "看到了什么？"),
+                         (content, None))
+
 
 if __name__ == "__main__":
     unittest.main()
